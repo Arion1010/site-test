@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdant 3D | Loja de Plantas em 3D</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Verdant<span>3D</span></a>
+            <div class="nav-links">
+                <a href="#home">Início</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cart-btn" aria-label="Carrinho">
+                    <span>🛒</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="menu-btn" id="menu-btn" aria-label="Menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carrinho lateral -->
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Carrinho</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- itens inseridos via JS -->
+            <p class="empty-cart">Seu carrinho está vazio 🌱</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Finalizar compra</button>
+        </div>
+    </aside>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Hero com 3D -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">Nova Coleção 3D</span>
+            <h1>Plantas <span class="highlight">em 3D</span> para o seu espaço</h1>
+            <p>Explore modelos tridimensionais detalhados, gire, aproxime e escolha sua planta ideal.</p>
+            <div class="hero-actions">
+                <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+                <a href="#home" class="btn btn-outline" id="hero-rotate">Girar Visualização</a>
+            </div>
+        </div>
+        <div class="hero-3d" id="hero-3d"></div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalogo" class="catalogo">
+        <div class="section-header">
+            <h2>Catálogo <span>3D</span></h2>
+            <p>Escolha sua planta favorita</p>
+        </div>
+        <div class="plants-grid" id="plants-grid">
+            <!-- Cards gerados via JS -->
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="sobre">
+        <div class="container">
+            <div class="sobre-grid">
+                <div class="sobre-text">
+                    <h2>Por que comprar plantas em 3D?</h2>
+                    <p>Nossos modelos são renderizados em tempo real com WebGL. Você pode visualizar cada folha, cada detalhe do vaso e girar a planta em 360° antes de decidir.</p>
+                    <ul>
+                        <li>✅ Modelos detalhados e otimizados</li>
+                        <li>✅ Visualização em 360 graus</li>
+                        <li>✅ Carrinho de compras integrado</li>
+                        <li>✅ Responsivo para celular e desktop</li>
+                    </ul>
+                </div>
+                <div class="sobre-img" id="sobre-3d"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contato">
+        <div class="container">
+            <h2>Fale conosco</h2>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensagem</label>
+                    <textarea id="message" rows="5" placeholder="Como podemos ajudar?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modal do produto -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-body">
+                <div class="modal-3d" id="modal-3d"></div>
+                <div class="modal-info">
+                    <h3 id="modal-title">Planta</h3>
+                    <p id="modal-desc"></p>
+                    <div class="modal-price" id="modal-price">R$ 0,00</div>
+                    <button class="btn btn-primary w-full" id="modal-add">Adicionar ao carrinho</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Verdant 3D. Plantas renderizadas com Three.js.</p>
+        </div>
+    </footer>
+
+    <!-- Three.js via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
